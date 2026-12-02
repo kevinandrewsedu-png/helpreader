@@ -1,5 +1,6 @@
 import { HashRouter, Link, Route, Routes } from "react-router-dom";
 import HomePage from "./HomePage.jsx";
+import WorldClock from "./WorldClock.jsx";
 import { ModeQuestionnaire } from "./ReadingOnboarding.jsx";
 
 function LandingPage() {
@@ -18,9 +19,12 @@ function LandingPage() {
         <span><span aria-hidden="true">🎧</span> Read-aloud & focus check-ins</span>
         <span><span aria-hidden="true">🧪</span> Your own Reading Lab</span>
       </div>
-      <Link className="button landing-button" to="/setup">
-        Start reading <span aria-hidden="true">→</span>
-      </Link>
+      <div className="landing-actions">
+        <Link className="button landing-button" to="/setup">
+          Start reading <span aria-hidden="true">→</span>
+        </Link>
+        <Link className="world-clock-link" to="/clock">🕒 Open world clock</Link>
+      </div>
     </main>
   );
 }
@@ -37,6 +41,7 @@ export default function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/setup" element={<ModeQuestionnaire />} />
         <Route path="/home" element={<HomePage />} />
+        <Route path="/clock" element={<WorldClock />} />
       </Routes>
     </HashRouter>
   );
